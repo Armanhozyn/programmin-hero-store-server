@@ -1,9 +1,19 @@
-import { PrismaClient } from '@prisma/client';
+import 'dotenv/config';
+import postgres from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
+import contractJson from '../../prisma/contract.json' with { type: 'json' };
 
-const prisma = globalThis.__prisma || new PrismaClient();
+const contract = contractFromJson(contractJson);
+
+export const db =
+  globalThis.__db ||
+  postgres({
+    contract,
+    url: process.env.DATABASE_URL,
+  });
 
 if (process.env.NODE_ENV !== 'production') {
-  globalThis.__prisma = prisma;
+  globalThis.__db = db;
 }
 
-export default prisma;
+export default db;
