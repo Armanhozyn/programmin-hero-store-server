@@ -3,8 +3,12 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import env from './config/env.js';
+import authRoutes from './routes/auth.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
+
+app.set('trust proxy', 1);
 
 app.use(helmet());
 
@@ -25,12 +29,15 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
 });
 
+app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
 });
 
 app.use((err, req, res, next) => {
-  console.error(err);
+  if (err.status >= 500 || !err.status) console.error(err);
   res.status(err.status || 500).json({ message: err.message || 'Server error' });
 });
 
