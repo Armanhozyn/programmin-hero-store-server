@@ -17,3 +17,5 @@ export const PAYMENT_STATUS = Object.freeze({
   PAID: 'PAID',
   FAILED: 'FAILED',
 });
+
+export const CATEGORIES = Object.freeze(['Electronics', 'Books', 'Fashion', 'Home', 'Other']);
