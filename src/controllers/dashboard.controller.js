@@ -4,9 +4,9 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { paging, pageResult } from '../utils/paging.js';
 import { buildOrderViews } from '../services/orderView.service.js';
 
-const Order = db.orm.public.Order;
-const OrderItem = db.orm.public.OrderItem;
-const Product = db.orm.public.Product;
+const Order = db.orm.Order;
+const OrderItem = db.orm.OrderItem;
+const Product = db.orm.Product;
 
 const newestFirst = [(o) => o.createdAt.desc(), (o) => o.id.desc()];
 

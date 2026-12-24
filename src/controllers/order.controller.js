@@ -6,10 +6,10 @@ import { HttpError } from '../utils/httpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { cancelOrderAndRestock, unwrapError } from '../services/order.service.js';
 
-const Product = db.orm.public.Product;
-const Order = db.orm.public.Order;
-const OrderItem = db.orm.public.OrderItem;
-const Payment = db.orm.public.Payment;
+const Product = db.orm.Product;
+const Order = db.orm.Order;
+const OrderItem = db.orm.OrderItem;
+const Payment = db.orm.Payment;
 
 const RESERVATION_MINUTES = 31;
 
@@ -56,13 +56,13 @@ export const checkout = asyncHandler(async (req, res) => {
       const lines = [];
 
       for (const { productId, quantity } of wanted) {
-        const reserved = await tx.orm.public.Product.where({ id: productId })
+        const reserved = await tx.orm.Product.where({ id: productId })
           .where({ isActive: true })
           .where((p) => p.stock.gte(quantity))
           .updateFirst((p, { fns }) => ({ stock: fns.subtract(p.stock, quantity) }));
 
         if (!reserved) {
-          const product = await tx.orm.public.Product.first({ id: productId });
+          const product = await tx.orm.Product.first({ id: productId });
           if (!product || !product.isActive) {
             throw new HttpError(409, 'A product in your cart is no longer available');
           }
@@ -83,7 +83,7 @@ export const checkout = asyncHandler(async (req, res) => {
 
       const totalCents = lines.reduce((sum, l) => sum + l.unitPriceCents * l.quantity, 0);
 
-      const order = await tx.orm.public.Order.create({
+      const order = await tx.orm.Order.create({
         customerId: req.user.id,
         status: 'PENDING',
         totalCents,

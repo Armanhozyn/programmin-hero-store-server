@@ -10,9 +10,9 @@ export function unwrapError(err) {
 }
 
 export async function restockItems(tx, orderId) {
-  const items = await tx.orm.public.OrderItem.where({ orderId }).all();
+  const items = await tx.orm.OrderItem.where({ orderId }).all();
   for (const item of items) {
-    await tx.orm.public.Product.where({ id: item.productId }).updateFirst((p, { fns }) => ({
+    await tx.orm.Product.where({ id: item.productId }).updateFirst((p, { fns }) => ({
       stock: fns.add(p.stock, item.quantity),
     }));
   }
@@ -20,7 +20,7 @@ export async function restockItems(tx, orderId) {
 
 export async function cancelOrderAndRestock(orderId, allowedFrom = ['PENDING']) {
   return db.transaction(async (tx) => {
-    const cancelled = await tx.orm.public.Order.where({ id: orderId })
+    const cancelled = await tx.orm.Order.where({ id: orderId })
       .where((o) => o.status.in(allowedFrom))
       .updateFirst({ status: 'CANCELLED' });
 
@@ -28,7 +28,7 @@ export async function cancelOrderAndRestock(orderId, allowedFrom = ['PENDING']) 
 
     await restockItems(tx, orderId);
 
-    await tx.orm.public.Payment.where({ orderId })
+    await tx.orm.Payment.where({ orderId })
       .where({ status: 'PENDING' })
       .updateAll({ status: 'FAILED' });
 

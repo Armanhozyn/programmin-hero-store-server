@@ -1,5 +1,5 @@
 import db from '../lib/prisma.js';
-import { or } from '@prisma/orm-postgres/orm-client';
+import { or } from '@prisma/orm-mysql/orm-client';
 import { ORDER_STATUSES, REVENUE_STATUSES, ROLES } from '../constants.js';
 import { HttpError } from '../utils/httpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -8,10 +8,10 @@ import { escapeLike } from '../utils/like.js';
 import { paging, pageResult } from '../utils/paging.js';
 import { buildOrderViews } from '../services/orderView.service.js';
 
-const Order = db.orm.public.Order;
-const Payment = db.orm.public.Payment;
-const User = db.orm.public.User;
-const Product = db.orm.public.Product;
+const Order = db.orm.Order;
+const Payment = db.orm.Payment;
+const User = db.orm.User;
+const Product = db.orm.Product;
 
 const newestFirst = [(r) => r.createdAt.desc(), (r) => r.id.desc()];
 const count = (a) => ({ total: a.count() });
@@ -121,7 +121,7 @@ export const adminUsers = asyncHandler(async (req, res) => {
   const makeQuery = () => {
     if (!q) return User.where((u) => u.id.gt(0));
     const pattern = `%${escapeLike(q)}%`;
-    return User.where((u) => or(u.name.ilike(pattern), u.email.ilike(pattern)));
+    return User.where((u) => or(u.name.like(pattern), u.email.like(pattern)));
   };
 
   const counted = await makeQuery().aggregate(count);

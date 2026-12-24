@@ -4,7 +4,7 @@ import { HttpError } from '../utils/httpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { toSafeUser } from '../utils/safeUser.js';
 
-const User = db.orm.public.User;
+const User = db.orm.User;
 
 export const verifyJwt = asyncHandler(async (req, res, next) => {
   const header = req.headers.authorization;

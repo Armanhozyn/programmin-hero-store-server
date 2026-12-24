@@ -8,7 +8,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { toSafeUser } from '../utils/safeUser.js';
 import { signToken, setAuthCookie, clearAuthCookie } from '../utils/jwt.js';
 
-const User = db.orm.public.User;
+const User = db.orm.User;
 const googleClient = new OAuth2Client();
 
 function startSession(res, user, status = 200) {

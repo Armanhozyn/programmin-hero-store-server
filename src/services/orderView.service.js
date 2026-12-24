@@ -1,9 +1,9 @@
 import db from '../lib/prisma.js';
 
-const OrderItem = db.orm.public.OrderItem;
-const Product = db.orm.public.Product;
-const Payment = db.orm.public.Payment;
-const User = db.orm.public.User;
+const OrderItem = db.orm.OrderItem;
+const Product = db.orm.Product;
+const Payment = db.orm.Payment;
+const User = db.orm.User;
 
 export async function buildOrderViews(orders, { sellerId = null } = {}) {
   if (orders.length === 0) return [];

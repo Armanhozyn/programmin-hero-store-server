@@ -1,8 +1,8 @@
 // use prisma-8
 
 capabilities {
-  +postgres18
-  +postgresDriver
+  +mysql8_4
+  +mysqlDriver
 }
 
 model User {

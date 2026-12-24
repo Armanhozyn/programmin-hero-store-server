@@ -1,12 +1,12 @@
 import db from '../lib/prisma.js';
-import { and, or } from '@prisma/orm-postgres/orm-client';
+import { and, or } from '@prisma/orm-mysql/orm-client';
 import { CATEGORIES, ROLES } from '../constants.js';
 import { HttpError } from '../utils/httpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
-const Product = db.orm.public.Product;
-const User = db.orm.public.User;
-const OrderItem = db.orm.public.OrderItem;
+const Product = db.orm.Product;
+const User = db.orm.User;
+const OrderItem = db.orm.OrderItem;
 
 function parseId(value) {
   const id = Number(value);
@@ -23,7 +23,7 @@ function buildListQuery({ q, category }) {
   if (category) query = query.where({ category });
   if (q) {
     const pattern = `%${escapeLike(q)}%`;
-    query = query.where((p) => or(p.title.ilike(pattern), p.description.ilike(pattern)));
+    query = query.where((p) => or(p.title.like(pattern), p.description.like(pattern)));
   }
   return query;
 }
