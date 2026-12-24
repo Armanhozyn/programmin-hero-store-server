@@ -6,6 +6,9 @@ import env from './config/env.js';
 import authRoutes from './routes/auth.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import productRoutes from './routes/product.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import sellerRoutes from './routes/seller.routes.js';
+import { stripeWebhook } from './controllers/webhook.controller.js';
 
 const app = express();
 
@@ -20,8 +23,8 @@ app.use(
   })
 );
 
-// TODO (Phase 4): mount the Stripe webhook here with express.raw(),
-// BEFORE express.json() below.
+// Stripe needs the raw body to verify signatures: mount BEFORE express.json()
+app.post('/api/webhooks/stripe', express.raw({ type: 'application/json' }), stripeWebhook);
 
 app.use(express.json());
 app.use(cookieParser());
@@ -33,7 +36,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/products', productRoutes);
-
+app.use('/api/orders', orderRoutes);
+app.use('/api/seller', sellerRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });

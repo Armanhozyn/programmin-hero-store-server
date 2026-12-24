@@ -19,3 +19,6 @@ export const PAYMENT_STATUS = Object.freeze({
 });
 
 export const CATEGORIES = Object.freeze(['Electronics', 'Books', 'Fashion', 'Home', 'Other']);
+
+export const ORDER_STATUSES = Object.values(ORDER_STATUS);
+export const REVENUE_STATUSES = Object.freeze(['PAID', 'APPROVED', 'COMPLETED']);

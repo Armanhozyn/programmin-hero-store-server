@@ -60,7 +60,7 @@ async function main() {
   }
 
   let n = 0;
-  async function makeOrder(customer, status, lines, payStatus) {
+  async function makeOrder(customer, status, lines, payStatus,  daysAgo = 0) {
     n += 1;
     const totalCents = lines.reduce((sum, l) => sum + l.product.priceCents * l.qty, 0);
 
@@ -68,6 +68,7 @@ async function main() {
       customerId: customer.id,
       status,
       totalCents,
+      createdAt: new Date(Date.now() - daysAgo * 86400000),
       paymentRef: payStatus === 'PAID' ? `pi_seed_${n}` : null,
       items: (p) =>
         p.create(
