@@ -2,11 +2,11 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import db from '../src/lib/prisma.js';
 
-const User = db.orm.public.User;
-const Product = db.orm.public.Product;
-const Order = db.orm.public.Order;
-const OrderItem = db.orm.public.OrderItem;
-const Payment = db.orm.public.Payment;
+const User = db.orm.User;
+const Product = db.orm.Product;
+const Order = db.orm.Order;
+const OrderItem = db.orm.OrderItem;
+const Payment = db.orm.Payment;
 
 async function main() {
   // Clear tables in dependency order so the seed is safe to re-run
