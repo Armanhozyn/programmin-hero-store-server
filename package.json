@@ -25,7 +25,9 @@
   "dependencies": {
     "@prisma/orm-family-sql": "~8.0.1",
     "@prisma/orm-framework": "~8.0.1",
+    "@prisma/orm-mariadb": "~8.0.1-ea.0",
     "@prisma/orm-mysql": "~8.0.1-ea.0",
+    "@prisma/orm-target-mariadb": "~8.0.1-ea.0",
     "@prisma/orm-target-mysql": "~8.0.1-ea.0",
     "@prisma/orm-toolchain": "~8.0.1",
     "@types/pg": "^8.23.1",

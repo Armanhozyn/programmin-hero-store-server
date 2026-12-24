@@ -1,13 +1,13 @@
 import 'dotenv/config';
-import mysql from '@prisma/orm-mysql/runtime';
-import { contractFromJson } from '@prisma/orm-mysql/static';
+import mariadb from '@prisma/orm-mariadb/runtime';
+import { contractFromJson } from '@prisma/orm-mariadb/static';
 import contractJson from '../../prisma/contract.json' with { type: 'json' };
 
 const contract = contractFromJson(contractJson);
 
 export const db =
   globalThis.__db ||
-  mysql({
+  mariadb({
     contract,
     url: process.env.DATABASE_URL,
   });
