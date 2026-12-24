@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import db from '../src/lib/prisma.js';
+import { all } from '@prisma/orm-mariadb/orm-client';
 
 const User = db.orm.User;
 const Product = db.orm.Product;
@@ -10,11 +11,11 @@ const Payment = db.orm.Payment;
 
 async function main() {
   // Clear tables in dependency order so the seed is safe to re-run
-  await Payment.where({}).deleteAll();
-  await OrderItem.where({}).deleteAll();
-  await Order.where({}).deleteAll();
-  await Product.where({}).deleteAll();
-  await User.where({}).deleteAll();
+  await Payment.where(all()).deleteAll();
+  await OrderItem.where(all()).deleteAll();
+  await Order.where(all()).deleteAll();
+  await Product.where(all()).deleteAll();
+  await User.where(all()).deleteAll();
 
   const passwordHash = await bcrypt.hash('Password123!', 10);
 
